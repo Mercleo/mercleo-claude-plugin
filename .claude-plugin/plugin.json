@@ -11,7 +11,7 @@
   "repository": "https://github.com/Mercleo/mercleo-claude-plugin",
   "license": "MIT",
   "keywords": ["crm", "associations", "membership", "events", "email marketing", "sales"],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://mercleo.com/docs/inglis/connect-claude",
   "supportUrl": "https://mercleo.com/contact",
   "privacyPolicyUrl": "https://mercleo.com/legal/privacy",
