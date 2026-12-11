@@ -1,0 +1,19 @@
+{
+  "name": "mercleo",
+  "displayName": "Mercleo",
+  "version": "0.1.0",
+  "description": "Work in your Mercleo workspace from Claude: find contacts, deals, events and email results, draft emails, and request changes that you approve first.",
+  "author": {
+    "name": "Mercleo",
+    "url": "https://mercleo.com"
+  },
+  "homepage": "https://mercleo.com/docs/inglis/connect-claude",
+  "repository": "https://github.com/Mercleo/mercleo-claude-plugin",
+  "license": "MIT",
+  "keywords": ["crm", "associations", "membership", "events", "email marketing", "sales"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://mercleo.com/docs/inglis/connect-claude",
+  "supportUrl": "https://mercleo.com/contact",
+  "privacyPolicyUrl": "https://mercleo.com/legal/privacy",
+  "termsOfServiceUrl": "https://mercleo.com/legal/terms"
+}

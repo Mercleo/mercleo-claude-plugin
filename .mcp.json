@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mercleo": {
+      "type": "http",
+      "url": "https://api.mercleo.com/mcp"
+    }
+  }
+}
