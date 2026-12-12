@@ -11,6 +11,7 @@ Mercleo is the platform associations and member organisations use to run their c
   - `email-results`: how your recent emails performed, in plain words
   - `draft-member-email`: write an email with you and save it in Mercleo as a draft
   - `request-a-change`: ask Mercleo to make a change, such as creating an audience, that you approve before it happens
+  - `meeting-follow-up`: turn a meeting's action items into Work tasks, approved once for the whole list
 
 ## What you can do
 
@@ -20,6 +21,7 @@ Mercleo is the platform associations and member organisations use to run their c
 - See how your recent emails performed
 - Save an email Claude writes for you as a draft. It is never sent from Claude
 - Search Mercleo's help for how-to answers
+- Turn a meeting's action items into Work tasks, with owners and due dates, approved once for the whole list
 - Ask for a change, such as creating an audience. Nothing changes until you or an approver in your workspace approves it, in Claude or in Mercleo's Needs you
 
 Payments, invoices and refunds are never available through the connector.
