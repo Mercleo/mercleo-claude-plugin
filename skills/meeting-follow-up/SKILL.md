@@ -26,13 +26,24 @@ If you can't tell which meeting they mean, ask. Don't pick one for them.
 
 ## Match owners and projects
 
-1. Find each owner with the Mercleo connector's `list_members`, searching by the name said. Use a member's id only when exactly one member matches. Otherwise leave the task unassigned and put the name as said in `saidOwner`.
-2. Find the project with `list_projects`. If the person named one, use it. If the tasks clearly belong to different projects, split them. If you can't tell, ask once with the likely projects.
-3. Check for tasks that already exist with `search_work` on the main words of each title. Leave out a task that is clearly already there, and say which ones you left out.
+1. Find each owner with the Mercleo connector's `list_members`, searching by the name said.
+   - Exactly one match: use that member.
+   - Several matches ("Sam" could be Sam Lee or Sam Patel): ask which one, naming the candidates.
+   - No match: ask who it is, and if the person doesn't know, leave the task unassigned with the name as said in `saidOwner`.
+2. Find the project with `list_projects`.
+   - The person named one: use it, and confirm it exists.
+   - The meeting clearly belongs to one project (its name, or the tasks' topic matches a project): propose it and ask them to confirm.
+   - The tasks fit different projects: propose a project for each group and ask them to confirm.
+   - You can't tell: ask, offering the two or three likeliest projects. Never pick one silently.
+   - If a project's structure matters (for example where tasks should sit), read it with `get_project_summary`.
+3. Check for tasks that already exist with `search_work` on the main words of each title. Ask whether to skip a task that looks like one already there, naming the existing task.
+4. Ask about any date that wasn't clear ("next week") before turning it into a date.
+
+Put all these questions in **one** message, grouped (owners, projects, dates, possible duplicates), so the person answers once. Don't ask about anything you could look up.
 
 ## Request the tasks
 
-1. Show the person the list in a short table: task, owner, due date, project. Ask them to correct anything before you send it.
+1. Show the person the final list in a short table, with the task, owner, due date and project, and ask them to confirm it or correct anything before you send it. Send nothing until they confirm.
 2. Read `list_requestable_changes` and use the **Create tasks** change (`items.createTasks`). Send every task in one request with `request_change`. There is no limit on how many. Set `source` to the meeting's title and date.
 3. Tell them the request is waiting for approval, and where to approve it: on the card in Claude where it appears, or in Mercleo's Needs you.
 4. When they come back to it, check with `check_change_request` before saying the tasks exist.
@@ -40,6 +51,7 @@ If you can't tell which meeting they mean, ask. Don't pick one for them.
 ## Rules
 
 - One request for the whole meeting, never one per task.
-- Never guess an owner. An unmatched name stays unassigned with the name as said.
+- Never guess an owner or a project. Ask, and if there's still no answer, the task stays unassigned with the name as said.
+- Ask before sending, not after: one round of questions, then the confirmed list, then the request.
 - Never say the tasks were created until `check_change_request` reports the change done.
 - If Create tasks isn't in `list_requestable_changes`, say that adding Work tasks isn't switched on for this workspace yet, and give them the list to add in Mercleo themselves.
