@@ -1,6 +1,6 @@
 ---
 name: set-up-mercleo
-description: Walk a new Mercleo owner or admin through setting up their workspace, one question at a time, such as their membership types or their first event, and request each change for them to approve. Use when someone is new to Mercleo, asks where to start, or asks for help setting up memberships, events or their workspace.
+description: Walk a new Mercleo owner or admin through setting up the areas their workspace has, one question at a time (for example their first event, or membership types when they use Members), and request each change for them to approve. Use when someone is new to Mercleo, asks where to start, or asks for help setting up memberships, events or their workspace.
 ---
 
 # Set up Mercleo, one question at a time
@@ -9,12 +9,13 @@ Many people setting up Mercleo aren't technical and aren't sure where to start. 
 
 ## Start from what Mercleo already knows
 
-1. Read the workspace with the Mercleo connector's `get_setup_context`. It gives the organisation's name, kind and size, the areas it has (add-ons marked), each step of its Setup list with its state and, when Mercleo's team is setting the workspace up with them, that plan's tasks.
+1. Read the workspace with the Mercleo connector's `get_setup_context`. It gives the organisation's name, kind, size and time zone, the areas it has (add-ons marked), the add-on areas it could turn on, each step of its Setup list with its state and, when Mercleo's team is setting the workspace up with them, that plan's tasks.
    - If it's refused, the person isn't an owner or admin. Say that setup is for the workspace's owners and admins, and offer to help with something else.
    - If it fails, don't guess what's set up. Ask what they want to set up.
 2. Say in one or two sentences what the workspace has and what's still to do. Use the area names as given. Never call an area locked or suggest buying one.
-3. Ask what they'd like to set up first. Offer up to six choices from the steps not done, plus "something else".
-4. If Mercleo's team is setting the workspace up with them and it isn't live yet, say so: some steps, such as announcing events or emailing people, wait until the team opens the workspace.
+3. Ask what they'd like to set up first. Offer up to six choices from their own areas and the steps not done, plus "something else". Every organisation uses Mercleo differently: never assume they need an area they don't have (many run events and no memberships).
+4. You may mention the add-on areas they could turn on once, as optional, in one short sentence ("If you also run memberships, Members is free to add"), never as a required step and never with a price. An owner or admin turns one on in Settings › Plan & billing. If they ask to set up an area they don't have, say it isn't turned on yet and where to turn it on; don't set it up.
+5. If Mercleo's team is setting the workspace up with them and it isn't live yet, say so: some steps, such as announcing events or emailing people, wait until the team opens the workspace.
 
 ## Ask one question at a time
 
@@ -23,20 +24,22 @@ Many people setting up Mercleo aren't technical and aren't sure where to start. 
 - Never guess a date, a price, dues or any other amount. Ask.
 - If they don't know an answer, offer a way forward instead of asking again (for example, a draft they can finish later).
 
-## Membership types
+If the read has no kind of organisation, ask what kind it is first, so the names you suggest fit.
 
-Ask, in order: how many types; what each is called; the dues and how often (yearly, monthly, once); and whether each is for a person or an organisation. You may suggest common names ("Student", "Regular", "Supporter") but never prices.
+## Membership types (only when the workspace has Members)
+
+Ask, in order, skipping anything already answered: how many types; what each is called (you may suggest names that fit the kind of organisation, never prices); whether each is for a person or an organisation; whether it renews every year, every month or is paid once; for yearly ones, whether it renews on the date someone joins or on the same date for everyone (and which month); then the dues for each.
 
 Then request one change per type (see below). New types start as staff only: nobody can join until the person lists them on their join page in Members. Tell them that, and where.
 
-## An event
+## An event (only when the workspace has Events)
 
-Ask for what's missing: the name, the kind of event, and when it is. If they don't know the date yet, ask whether to:
+Ask, in order, skipping anything already answered: the name; the kind of event; when it is; whether it's free or paid, and for a paid one the ticket price; where it is (a venue, or online). Use the time zone from `get_setup_context`. If they don't know the date yet, ask whether to:
 
 - **save it as a draft** that only their team sees, or
 - **announce it as coming soon** on their site, with a rough time such as "Spring 2027", so people can ask to hear when it opens.
 
-Ask for a ticket price only if it's a paid event, and never fill one in yourself.
+An event announced as coming soon needs only its name, kind and rough time; tickets and venue can come later. Never fill in a price yourself.
 
 ## Request the changes
 
@@ -44,10 +47,10 @@ Ask for a ticket price only if it's a paid event, and never fill one in yourself
 2. Fill each payload from their answers only. Use the read tools, such as `list_membership_types` or `list_events`, to avoid duplicates.
 3. Show them the whole set in a short list, then send one `request_change` per change.
 4. Tell them the requests are waiting for approval, in Claude where the card appears or in Mercleo's Needs you. Check where each stands with `check_change_request` before saying it's done.
-5. Read `get_setup_context` again and offer the next step not done.
+5. Read `get_setup_context` again and offer the next step not done in their own areas.
 
 ## Rules
 
-- Steps only a person can do, such as verifying a sending domain, connecting payments or listing a type on the join page, are theirs: name the step and where it is in Mercleo.
+- Steps only a person can do, such as turning on an area, verifying a sending domain, connecting payments or listing a type on the join page, are theirs: name the step and where it is in Mercleo.
 - Never say a change has happened until `check_change_request` reports it done.
 - Payments, invoices and refunds aren't available through the connector.
